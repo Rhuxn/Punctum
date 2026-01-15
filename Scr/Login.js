@@ -89,6 +89,7 @@ export default function Login() {
       {isCadastro && (
         <TextInput
           placeholder="Seu nome"
+          placeholderTextColor="#8B8FA3"
           style={styles.input}
           value={nome}
           onChangeText={setNome}
@@ -97,12 +98,14 @@ export default function Login() {
 
       <TextInput
         placeholder="Seu email"
+        placeholderTextColor="#8B8FA3"
         style={styles.input}
         value={email}
         onChangeText={setEmail}
         keyboardType="email-address"
         autoCapitalize="none"
       />
+
 
       <TouchableOpacity
         style={styles.button}

@@ -17,6 +17,7 @@ import ThemeSwitch from "../components/ThemeSwitch";
 
 import * as ImagePicker from "expo-image-picker";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Platform } from "react-native";
 
 const AVATAR_KEY = "@profile_avatar";
 
@@ -92,11 +93,16 @@ export default function Perfil() {
   };
 
   const confirmarLogout = () => {
+  if (Platform.OS === "web") {
+    const ok = window.confirm("Deseja realmente sair da conta?");
+    if (ok) logout();
+  } else {
     Alert.alert("Sair da conta", "Deseja realmente sair?", [
       { text: "Cancelar", style: "cancel" },
       { text: "Sair", style: "destructive", onPress: logout },
     ]);
-  };
+  }
+};
 
   return (
     <ScrollView
